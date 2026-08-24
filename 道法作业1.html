@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>革命理想高于天 · 一场跨越百年的对话</title>
+    <style>
+        :root {
+            --primary-color: #c53030;
+            --bg-gradient: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #2d3748;
+            --text-light: #718096;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 680px; margin: 0 auto; padding: 20px; }
+
+        /* 封面 */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(197, 48, 48, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .hero .info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 40px;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-start {
+            padding: 14px 40px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .btn-start:hover { 
+            background: rgba(255,255,255,0.25); 
+            transform: translateY(-2px);
+        }
+
+        /* 对话区域 */
+        .dialogue-section { display: none; padding-bottom: 60px; }
+
+        .intro {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            font-size: 16px;
+            line-height: 2;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .intro strong { color: var(--primary-color); font-size: 18px; }
+
+        .dialogue-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dialogue-card.show { opacity: 1; transform: translateY(0); }
+
+        .dialogue-header {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.3s;
+        }
+
+        .dialogue-header:hover { background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%); }
+
+        .dialogue-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dialogue-header .icon {
+            font-size: 14px;
+            color: var(--text-light);
+            transition: transform 0.4s ease;
+        }
+
+        .dialogue-card.expanded .dialogue-header .icon { transform: rotate(180deg); }
+
+        .dialogue-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dialogue-card.expanded .dialogue-content { max-height: 1500px; }
+
+        .dialogue-body { padding: 25px; }
+
+        .ancestor-voice {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary-color);
+            position: relative;
+        }
+
+        .ancestor-voice::before {
+            content: '"';
+            position: absolute;
+            top: -10px; left: 15px;
+            font-size: 60px;
+            color: rgba(197, 48, 48, 0.1);
+            font-family: Georgia, serif;
+        }
+
+        .ancestor-voice .label {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .ancestor-voice .quote {
+            font-size: 18px;
+            line-height: 1.8;
+            font-style: italic;
+            color: #2d3748;
+            font-family: "PingFang SC", "Microsoft YaHei", serif;
+        }
+
+        .my-response {
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #38a169;
+        }
+
+        .my-response .label {
+            font-size: 13px;
+            color: #38a169;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .my-response .text {
+            font-size: 16px;
+            line-height: 2;
+            color: #2d3748;
+            text-indent: 2em;
+        }
+
+        .highlight {
+            background: linear-gradient(to bottom, transparent 60%, rgba(56, 161, 105, 0.2) 60%);
+            padding: 0 4px;
+            font-weight: 600;
+            color: #276749;
+        }
+
+        /* 结语 */
+        .conclusion {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            margin-top: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .conclusion h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .conclusion .declaration {
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 30px;
+            text-align: justify;
+            opacity: 0.95;
+        }
+
+        .conclusion .actions {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .conclusion .actions h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #fbd38d;
+            letter-spacing: 1px;
+        }
+
+        .conclusion .actions ul { list-style: none; padding-left: 0; }
+
+        .conclusion .actions li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            line-height: 1.6;
+        }
+
+        .conclusion .actions li:last-child { border-bottom: none; }
+
+        .conclusion .actions li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #68d391;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        .footer .slogan {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 6px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(197, 48, 48, 0.5);
+        }
+
+        .footer .signature-line {
+            margin-top: 30px;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 26px; letter-spacing: 2px; }
+            .hero .subtitle { font-size: 15px; }
+            .dialogue-header h3 { font-size: 16px; }
+            .ancestor-voice .quote { font-size: 16px; }
+            .my-response .text { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 封面 -->
+        <div class="hero" id="hero">
+            <h1>革命理想高于天</h1>
+            <div class="subtitle">一场跨越百年的心灵对话</div>
+            <div class="info">
+                观"同上一节思政大课"学习成果展示<br>
+                2026年8月
+            </div>
+            <button class="btn-start" onclick="startDialogue()">开始阅读 →</button>
+        </div>
+
+        <!-- 对话区域 -->
+        <div class="dialogue-section" id="dialogueSection">
+            <div class="intro">
+                <strong> 序言</strong><br><br>
+                历史是最好的教科书。在这堂思政大课中，我仿佛穿越时空，与那些为理想信念奋斗的先辈们进行了一场心灵的对话。他们的话语穿越百年，依然振聋发聩。
+            </div>
+
+            <!-- 对话一 -->
+            <div class="dialogue-card" onclick="toggleCard(this)">
+                <div class="dialogue-header">
+                    <h3>💭 对话一：关于信仰</h3>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="dialogue-content">
+                    <div class="dialogue-body">
+                        <div class="ancestor-voice">
+                            <div class="label">历史的回响 · 李大钊</div>
+                            <div class="quote">
+                                不能因为你们今天绞死了我，就绞死了伟大的共产主义！
+                            </div>
+                        </div>
+                        <div class="my-response">
+                            <div class="label">时代的答卷 · 我的思考</div>
+                            <div class="text">
+                                看到编号0001的绞刑架，我突然意识到：<span class="highlight">信仰不是顺境中的口号，而是绝境中的选择</span>。面对死亡时的从容，让我明白真正的信仰是超越生死的。作为中学生，我或许遇不到生死考验，但当我面对考试作弊的诱惑、面对困难想放弃的时候，我能否坚守底线？这堂课让我明白，<span class="highlight">信仰就体现在每一次选择中</span>。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对话二 -->
+            <div class="dialogue-card" onclick="toggleCard(this)">
+                <div class="dialogue-header">
+                    <h3>🚩 对话二：关于担当</h3>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="dialogue-content">
+                    <div class="dialogue-body">
+                        <div class="ancestor-voice">
+                            <div class="label">历史的回响 · 狱中革命者</div>
+                            <div class="quote">
+                                我们凭想象绣制五星红旗，迎接新中国的到来。
+                            </div>
+                        </div>
+                        <div class="my-response">
+                            <div class="label">时代的答卷 · 我的思考</div>
+                            <div class="text">
+                                在完全黑暗的牢房里，他们心里却揣着一整个光明的中国。不知道国旗精确的样子，却知道那是"我们的旗"。这种盼望，比阳光还亮。<span class="highlight">我平时遇到一点困难就容易泄气，跟他们比，我缺的可能不是能力，而是那种"哪怕看不见也相信"的劲儿</span>。作为新时代的中学生，我的担当就是：不抱怨作业多，而是把每一道题当成磨砺心性的机会；不嫌弃班级事务琐碎，因为每一件小事都是责任。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对话三 -->
+            <div class="dialogue-card" onclick="toggleCard(this)">
+                <div class="dialogue-header">
+                    <h3>⚛️ 对话三：关于奉献</h3>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="dialogue-content">
+                    <div class="dialogue-body">
+                        <div class="ancestor-voice">
+                            <div class="label">历史的回响 · 黄旭华</div>
+                            <div class="quote">
+                                对国家最大的孝，就是以身许国。
+                            </div>
+                        </div>
+                        <div class="my-response">
+                            <div class="label">时代的答卷 · 我的思考</div>
+                            <div class="text">
+                                黄旭华院士隐姓埋名三十年，连父亲去世都没能回去见最后一面。当有人问他如何看待"忠孝不能两全"时，他说：<span class="highlight">对国家的忠，就是对父母最大的孝</span>。这句话让我震撼。我以前总觉得"爱国"是个大词，离我很远。但现在我明白了，爱国不是空话，<span class="highlight">它体现在每一次选择中——选择认真学习而不是沉迷游戏，选择帮助同学而不是只顾自己，选择为班级出力而不是逃避责任</span>。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对话四 -->
+            <div class="dialogue-card" onclick="toggleCard(this)">
+                <div class="dialogue-header">
+                    <h3> 对话四：关于创新</h3>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="dialogue-content">
+                    <div class="dialogue-body">
+                        <div class="ancestor-voice">
+                            <div class="label">历史的回响 · 浦东建设者</div>
+                            <div class="quote">
+                                时间就是金钱，效率就是生命。
+                            </div>
+                        </div>
+                        <div class="my-response">
+                            <div class="label">时代的答卷 · 我的思考</div>
+                            <div class="text">
+                                从"烂泥渡路"到陆家嘴，从南浦大桥的世界第三到杨浦大桥的世界第一，浦东的奇迹告诉我：<span class="highlight">改变世界的不是魔法，而是一群普通人一天一天干出来的</span>。建设者如实回答"不是世界第一，是世界第三"，这种实事求是的态度和追求卓越的决心，正是改革开放精神的精髓。作为新时代的中学生，<span class="highlight">我也要传承这种敢闯敢试的精神——勇于尝试新的学习方法，不怕失败，敢于挑战难题</span>。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对话五 -->
+            <div class="dialogue-card" onclick="toggleCard(this)">
+                <div class="dialogue-header">
+                    <h3>‍ 对话五：关于坚守</h3>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="dialogue-content">
+                    <div class="dialogue-body">
+                        <div class="ancestor-voice">
+                            <div class="label">历史的回响 · 张桂梅</div>
+                            <div class="quote">
+                                只要还有一口气，就要站在讲台上。
+                            </div>
+                        </div>
+                        <div class="my-response">
+                            <div class="label">时代的答卷 · 我的思考</div>
+                            <div class="text">
+                                张桂梅校长扎根边疆教育一线，创办免费女子高中，用教育改变了大山女孩的命运。她说"我生来就是高山而非溪流"，这句话让我明白：<span class="highlight">每个人都可以选择成为别人的光</span>。我不一定做惊天动地的大事，但至少可以在班级里多帮同学一次、在家里多承担一点、在学习上多坚持一步——<span class="highlight">这就是我的"平凡英雄"起点</span>。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结语 -->
+            <div class="conclusion">
+                <h2> 我的信仰宣言</h2>
+                <div class="declaration">
+                    看完这堂思政课，我最大的收获不是记住了多少历史事件，而是第一次真正理解了"信仰"这个词的重量。它不在课本的段落里，而在李大钊走向绞刑架的脚步里、在红岩烈士缝制红旗的针线里、在邓稼先伏案计算的草稿里、在张桂梅贴满膏药的手掌里。
+                </div>
+                <div class="actions">
+                    <h4>我的行动承诺：</h4>
+                    <ul>
+                        <li>每天放下手机，专注学习至少30分钟</li>
+                        <li>每周主动承担一次班级或家务劳动</li>
+                        <li>遇到难题不轻易放弃，坚持独立思考</li>
+                        <li>对父母说一句"辛苦了"，用行动表达感恩</li>
+                        <li>帮助至少一位同学解决学习困难</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="slogan">请党放心 强国有我</div>
+                <div class="signature-line">
+                    姓名：________________ &nbsp;&nbsp; 班级：________________
+                </div>
+                <div style="margin-top: 15px; font-size: 12px; opacity: 0.5;">2026年8月</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startDialogue() {
+            document.getElementById('hero').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('hero').style.display = 'none';
+                const section = document.getElementById('dialogueSection');
+                section.style.display = 'block';
+                
+                const cards = document.querySelectorAll('.dialogue-card');
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('show');
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, index * 500);
+                });
+            }, 300);
+        }
+
+        function toggleCard(card) {
+            document.querySelectorAll('.dialogue-card').forEach(c => {
+                if (c !== card) c.classList.remove('expanded');
+            });
+            card.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
